@@ -958,9 +958,10 @@ function cleanupExpiredReservations() {
 
 setInterval(cleanupExpiredReservations, 30000);
 
-// SPA fallback for frontend client routing
+// SPA fallback for frontend client routing in Express 5
 if (fs.existsSync(distDir)) {
-  app.get('*', (req, res, next) => {
+  app.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
     if (req.path.startsWith('/api') || req.path.startsWith('/images') || req.path.startsWith('/uploads')) {
       return next();
     }
